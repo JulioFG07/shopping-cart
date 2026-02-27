@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Demo  - Shopping Cart</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="./css/style.css">
+  </head>
+  <body class="bg-light">
+    <!--NavBar-->
+    <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+        <div class="container">
+            <a href="#" class="navbar-brand fw-bold">
+                Shop Demo
+            </a>
+            <div class="d-flex gap-2 align-items-center">
+                <button 
+                class="btn btn-outline-dark position-relative"
+                data-bs-toggle="offCanvas"
+                data-bs-target="#cartoffcanvas"
+                aria-controls="cartoffcanvas"
+                >
+                    🛒 Carrito
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                        0
+                    </span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!--Main-->
+    <main class="container py-4">
+        <!--Headrer-->
+        <div class="row g-3 align-items-end mb-3">
+            <div class="row g-3 align-items-end mb-3">
+                <h1 class="h3 mb-1">Productos</h1>
+                <p class="text-muted mb-6">
+                Carrito Responsive + Firebase + Stripe + Cloudinary
+                </p>
+            </div>
+            <div class="col-12 col-md-6">
+                <div class="d-flex gap-2 justify-content-md-end">
+                    <input id="searchInput" class="form-control" placeholder="Buscar">
+                    <select id="sortSelect" class="form-select" style="max-width: 220px;">
+                        <option value="name_asc">Nombre (A-Z)</option>
+                        <option value="price_asc">Precio (menor-mayor)</option>
+                        <option value="price_desc">Precio (mayor-menor)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <!--Grid para productos-->
+        <div id="productsGrid" class="row-g-3"></div>
+
+        <!--Estado Vacio en BD-->
+        <div class="text-center py-5 d-none">
+            <div class="display-6">
+                🛍️
+            </div>
+            <p class="text-muted mt-2">
+                No hay productos para mostrar.
+            </p>
+        </div>
+
+    </main>
+
+    <!--Carrito Canvas-->
+    <div class="offcanvas offcanvas-end" tabindex="1" id="cartoffcanvas">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-tittle">Tu Carrito</h5>
+            <button type="button" data-bs-dismiss="offcanvas" class="btn-close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column gap-3">
+            <div id="cartItems" class="d-felx flex-column gap-2"></div>
+            <div id="cartEmpty" class="text-muted small d-none">Tu Carrito está vacío</div>
+            <div class="mt-auto border-top pt-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="fw-semibold">Total</span>
+                    <span id="cartTotal" class="fw-bold">$0</span>
+                </div>
+                <button id="checkoutBtn" class="btn btn-primary w-100 mt-2">Pagar 💸</button>
+                <button id="checkoutBtn" class="btn btn-outline-secondary w-100 mt-2">Vaciar Carrito 🗑️</button>
+            </div>
+        </div>
+    </div>
+
+    <!--JavaScript-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
