@@ -8,7 +8,7 @@ export const product = [
     },
      {
         id: "p2",
-        name: "Gorra urbanda",
+        name: "Gorra urbana",
         price: 1899,
         imageUrl: "https://picsum.photos.seed/p2/600/400",
         stock: 10
